@@ -5,11 +5,10 @@ load("//build/kernel/kleaf:kernel.bzl", "kernel_module")
 filegroup(
     name = "headers",
     srcs = [
-        "exynos-hdcp2-dplink-inter.h",
-        "exynos-hdcp2-dplink-if.h",
+        "exynos-hdcp-interface.h",
     ],
     visibility = [
-        "//private/google-modules/display:__pkg__",
+        "//private/google-modules/display:__subpackages__",
     ],
 )
 
@@ -21,6 +20,7 @@ kernel_module(
         "Kbuild",
     ]) + [
         "//private/google-modules/soc/gs:gs_soc_headers",
+        "//private/google-modules/trusty:headers",
     ],
     outs = [
         "exynos-hdcp2.ko",
@@ -28,10 +28,11 @@ kernel_module(
     kernel_build = "//private/google-modules/soc/gs:gs_kernel_build",
     visibility = [
         "//private/devices/google:__subpackages__",
-        "//private/google-modules/display:__pkg__",
+        "//private/google-modules/display:__subpackages__",
         "//private/google-modules/soc/gs:__pkg__",
     ],
     deps = [
         "//private/google-modules/soc/gs:gs_soc_module",
+        "//private/google-modules/trusty",
     ],
 )
