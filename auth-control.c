@@ -20,6 +20,8 @@
 #include "hdcp-log.h"
 #include "teeif.h"
 
+#define HDCP_SCHEDULE_DELAY_MSEC (5000)
+
 static struct delayed_work hdcp_work;
 
 static enum auth_state state;
@@ -107,10 +109,12 @@ void hdcp_dplink_connect_state(enum dp_state dp_hdcp_state) {
 		hdcp22_dplink_abort();
 		hdcp_tee_disable_enc();
 		state = HDCP_AUTH_IDLE;
+		if (delayed_work_pending(&hdcp_work))
+			cancel_delayed_work(&hdcp_work);
 		return;
 	}
 
-	schedule_delayed_work(&hdcp_work, msecs_to_jiffies(2000));
+	schedule_delayed_work(&hdcp_work, msecs_to_jiffies(HDCP_SCHEDULE_DELAY_MSEC));
 	return;
 }
 EXPORT_SYMBOL_GPL(hdcp_dplink_connect_state);
